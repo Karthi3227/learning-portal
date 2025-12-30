@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LearnFlow - Student Learning Portal</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="background"></div>
+
+    <!-- Login / Signup -->
+    <div id="authScreen" class="auth-container">
+        <div class="auth-card">
+            <h1>LearnFlow</h1>
+            <p class="tagline">Your gateway to knowledge</p>
+            <input type="text" id="username" placeholder="Username" />
+            <input type="password" id="password" placeholder="Password" />
+            <input type="email" id="email" placeholder="Email (for signup)" />
+            <button id="loginBtn">Login</button>
+            <button id="signupBtn">Sign Up</button>
+            <p id="authMessage"></p>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>LearnFlow</h2>
+            </div>
+            <nav class="nav">
+                <button data-section="overview" class="nav-item active"><i class="fas fa-home"></i> Overview</button>
+                <button data-section="courses" class="nav-item"><i class="fas fa-book"></i> Courses</button>
+                <button data-section="notes" class="nav-item"><i class="fas fa-sticky-note"></i> Notes</button>
+                <button data-section="quizzes" class="nav-item"><i class="fas fa-question-circle"></i> Quizzes</button>
+                <button data-section="timer" class="nav-item"><i class="fas fa-stopwatch"></i> Study Timer</button>
+                <button data-section="profile" class="nav-item"><i class="fas fa-user"></i> Profile</button>
+            </nav>
+            <button id="darkModeToggle" class="icon-btn"><i class="fas fa-moon"></i></button>
+            <button id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1 id="sectionTitle">Overview</h1>
+                <div class="quote" id="quoteDisplay">Loading motivation...</div>
+            </header>
+
+            <!-- Sections -->
+            <section id="overview" class="section active">
+                <div class="overview-grid">
+                    <div class="widget progress">
+                        <h3><i class="fas fa-chart-line"></i> Overall Progress</h3>
+                        <div class="progress-bar">
+                            <div id="progressFill"></div>
+                        </div>
+                        <p id="progressPercent">0%</p>
+                    </div>
+                    <div class="widget notifications">
+                        <h3><i class="fas fa-bell"></i> Notifications</h3>
+                        <ul id="notificationList"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="courses" class="section">
+                <div class="widget">
+                    <h3><i class="fas fa-search"></i> Search Courses</h3>
+                    <input type="text" id="courseSearch" placeholder="Search courses..." />
+                </div>
+                <div class="widget">
+                    <h3><i class="fas fa-book-open"></i> Available Courses</h3>
+                    <ul id="courseList"></ul>
+                </div>
+            </section>
+
+            <section id="notes" class="section">
+                <div class="widget">
+                    <h3><i class="fas fa-sticky-note"></i> Notes</h3>
+                    <select id="noteCourse" class="dropdown"></select>
+                    <textarea id="notesArea" placeholder="Write notes for selected course..."></textarea>
+                    <button id="saveNotes">Save</button>
+                </div>
+            </section>
+
+            <section id="quizzes" class="section">
+                <div class="widget">
+                    <h3><i class="fas fa-question-circle"></i> Quizzes</h3>
+                    <select id="quizModule" class="dropdown"></select>
+                    <div id="quizQuestions"></div>
+                    <button id="submitQuiz">Submit</button>
+                    <p id="quizScore"></p>
+                </div>
+            </section>
+
+            <section id="timer" class="section">
+                <div class="widget timer-widget">
+                    <h3><i class="fas fa-stopwatch"></i> Study Timer</h3>
+                    <div id="timerDisplay">25:00</div>
+                    <div class="timer-controls">
+                        <button id="startTimer">Start</button>
+                        <button id="pauseTimer">Pause</button>
+                        <button id="resetTimer">Reset</button>
+                    </div>
+                    <p id="timerStatus">Focus Mode</p>
+                </div>
+            </section>
+
+            <section id="profile" class="section">
+                <div class="widget profile-widget">
+                    <h3><i class="fas fa-user-edit"></i> Profile</h3>
+                    <img id="previewImg" src="https://via.placeholder.com/150" alt="Profile" />
+                    <input type="file" id="imageUpload" accept="image/*" />
+                    <button id="uploadImgBtn">Upload</button>
+                    <input type="text" id="profileName" placeholder="Update name" />
+                    <input type="email" id="profileEmail" placeholder="Update email" />
+                    <button id="updateProfile">Save Profile</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
